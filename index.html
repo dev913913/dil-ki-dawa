@@ -79,18 +79,19 @@
     <p class="privacy-note">Your words are sent to an AI service to pick a song. Nothing is saved on our side.</p>
   </section>
 
-  <section class="song-section" aria-labelledby="songLabel">
+  <section class="song-section" id="resultBlock" aria-labelledby="songLabel">
     <h2 class="section-label" id="songLabel">◆ Your song</h2>
     <div class="song-card" id="songCard" aria-live="polite" aria-busy="false">
 
       <div class="placeholder" id="placeholder">
         <span class="placeholder-symbol" aria-hidden="true">♪</span>
         <div class="placeholder-text" id="placeholderText">Your song awaits...</div>
+        <button type="button" class="mini-btn retry-btn" id="retryBtn" hidden>↻ Try again</button>
       </div>
 
       <div class="loading" id="loading">
         <div class="vinyl" aria-hidden="true"></div>
-        <div class="loading-text">Searching the golden era...</div>
+        <div class="loading-text" id="loadingText">Searching the golden era...</div>
       </div>
 
       <div class="song-info" id="songInfo">
@@ -99,8 +100,10 @@
         <div class="song-why" id="songWhy"></div>
 
         <div class="song-actions">
+          <button type="button" class="mini-btn" id="playBtn" hidden>▶ Play here</button>
           <button type="button" class="mini-btn" id="againBtn">↻ Try another song</button>
           <button type="button" class="mini-btn" id="saveBtn" aria-pressed="false">♡ Save</button>
+          <button type="button" class="mini-btn" id="shareBtn">Share</button>
           <button type="button" class="mini-btn" id="copyBtn">Copy details</button>
         </div>
 
@@ -122,7 +125,9 @@
 
   <section class="fav-section" id="favSection" aria-labelledby="favLabel" hidden>
     <h2 class="section-label" id="favLabel">◆ Saved songs</h2>
+    <p class="fav-help">Saved on this device only. Press play and the song plays right here.</p>
     <ul class="fav-list" id="favList"></ul>
+    <p class="fav-status" id="favStatus" role="status"></p>
   </section>
 
   <div class="footer">
@@ -135,9 +140,43 @@
       "Jo dil mein hai woh gaana ban jaata hai"<br/>
       What lives in the heart becomes a song.
     </div>
+
+    <figure class="quote">
+      <blockquote lang="en">
+        <p>&ldquo;Without music, life would be a mistake.&rdquo;</p>
+      </blockquote>
+      <figcaption>
+        Friedrich Nietzsche, <cite>Twilight of the Idols</cite> (1889)
+        <span class="orig" lang="de">Ohne Musik wäre das Leben ein Irrtum.</span>
+      </figcaption>
+    </figure>
+
+    <div class="footer-links">
+      <p>
+        Want modern songs in every Indian language too?
+        <a href="https://dil-ki-dawa-2-0.vercel.app/" target="_blank" rel="noopener noreferrer">Try Dil Ki Dawa 2.0</a>
+      </p>
+      <p>
+        Made by Dev Kumar.
+        <a href="https://dev-portfolio-3000.vercel.app/" target="_blank" rel="noopener noreferrer">See his portfolio</a>
+      </p>
+    </div>
   </div>
 
 </div>
+
+<!-- Player for saved songs. Lives outside the list so music keeps playing while the list changes. -->
+<aside class="dock" id="dock" role="region" aria-label="Now playing" hidden>
+  <div class="dock-head">
+    <div class="dock-text">
+      <div class="dock-title" id="dockTitle"></div>
+      <div class="dock-sub" id="dockSub"></div>
+    </div>
+    <button type="button" class="mini-btn" id="dockClose" aria-label="Close player">Close</button>
+  </div>
+  <div class="dock-video" id="dockVideo"></div>
+  <a class="dock-link" id="dockLink" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">Video not playing? Open on YouTube</a>
+</aside>
 
 <script src="assets/app.js" defer></script>
 </body>
